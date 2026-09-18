@@ -845,11 +845,16 @@ export default function QuizScreen({ navigation, route }) {
                   setHintLoading(true);
                   setHintUsed(true);
                   try {
-                    const res = await fetch('http://localhost:3001', {
-                      method: 'POST',
-                      headers: { 'Content-Type': 'application/json', 'x-api-key': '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', 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-                      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role: 'user', content: 'Give a short 1-2 sentence hint (no answer) for: ' + q.q + ' Options: ' + q.opts.join(', ') }] })
-                    });
+                    const res = await fetch('http://localhost:8080/api/ai/hint', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    question: q.q,
+    options: q.opts.join(', ')
+  })
+});
                     const data = await res.json();
                     setHint(data.content?.[0]?.text || 'Think carefully!');
                   } catch(e) { setHint('Think about the core concept!'); }
