@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>MysteryVerse</title>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      #root { height: 100%; }
+    </style>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+    <script>
+      window.addEventListener("load", function() {
+        setTimeout(function() {
+          var scrollDivs = Array.from(document.querySelectorAll("div")).filter(function(el) {
+            return el.scrollHeight > el.clientHeight;
+          });
+          scrollDivs.forEach(function(el) {
+            el.addEventListener("wheel", function(e) {
+              e.stopPropagation();
+              el.scrollTop += e.deltaY;
+            }, { passive: true });
+          });
+          document.addEventListener("wheel", function(e) {
+            var el = e.target;
+            while (el && el !== document.body) {
+              if (el.scrollHeight > el.clientHeight) {
+                el.scrollTop += e.deltaY;
+                return;
+              }
+              el = el.parentElement;
+            }
+          }, { passive: true });
+        }, 2000);
+      });
+    </script>
+  </body>
+</html>
